@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Will you be my godparent?</title>
+<meta name="claude:search" content="An interactive baptism godparent proposal card. The viewer opens a sealed envelope, reads a sweet message from a baby asking them to be a godparent, and taps Yes to celebrate with falling stars and see the christening date. Soft sky-blue and white with gold, like a keepsake christening card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a baby speaking to a beloved adult
+   IDEA: a christening keepsake card sealed in an envelope
+   PICTURE: sleeping baby on a cloud under a dove and stars
+   COLOUR/TYPE: sky blue + white + gold; Dancing Script titles, Nunito body
+   LAYOUT: one centred card on a full-bleed sky, three steps: envelope, ask, yes */
+:root{color-scheme:light dark;--bg:light-dark(#dcebf9,#0f1d33);--sky2:light-dark(#f4f9ff,#1b2f4f);--card:light-dark(#ffffff,#16263f);--ink:light-dark(#22344d,#e8f0fb);--soft:light-dark(#5b7190,#a9bbd4);--blue:light-dark(#5b9bd5,#8cc0f0);--gold:light-dark(#c9a24a,#e6c36f);--line:light-dark(#d7e5f4,#2a4266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--sky2),var(--bg)) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,[role=button]{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+h1,h2{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:999px;border:0;padding:0 26px;font-weight:800}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.twinkle{position:fixed;inset:0;pointer-events:none;z-index:0}
+.twinkle i{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.5;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.6)}}
+main{position:relative;z-index:1;width:min(440px,100%)}
+/* computer / tablet: a larger card */
+@media (min-width:760px) and (min-height:640px){
+  main{width:min(560px,100%)}
+  body{font-size:18px}
+  .card{padding:40px 44px 34px!important}
+  .art{max-width:380px!important}
+  .env h2{font-size:48px!important}
+  .card .msg,.done .lead{max-width:38ch!important}
+}
+/* small phones */
+@media (max-width:380px){
+  body{font-size:15px}
+  .card{padding:22px 16px 20px!important;border-radius:20px!important}
+  .env h2{font-size:32px!important}
+  .count div{min-width:0!important;padding:8px 10px!important}
+}
+/* phones turned sideways: keep everything on screen */
+@media (max-height:520px) and (orientation:landscape){
+  body{place-items:start center}
+  .art{max-width:200px!important}
+  .envbox{aspect-ratio:5/2!important}
+}
+</style>
+<div class="twinkle" id="tw"></div>
+<main>
+
+<style>
+.env{text-align:center}
+.env p{color:var(--soft);margin:0 0 6px;font-weight:600}
+.env h2{font-size:38px;margin-bottom:22px;color:var(--ink)}
+.envbox{position:relative;width:100%;aspect-ratio:3/2;background:var(--card);border-radius:14px;box-shadow:0 20px 40px -18px #1d3c6a66;border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .3s}
+@media (hover:hover){.envbox:hover{transform:translateY(-4px) rotate(-1deg)}}
+.envbox:active{transform:scale(.98)}
+.envbox svg{position:absolute;inset:0;width:100%;height:100%}
+.seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#fff;box-shadow:0 4px 10px #0003;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.tap{margin-top:16px;color:var(--soft);font-size:14px}
+</style>
+<section class="env" id="s1">
+  <p id="toLine">A little message for you</p>
+  <h2>Someone small has a big question</h2>
+  <div class="envbox" id="envBtn" role="button" tabindex="0" aria-label="Open the envelope">
+    <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 L150 110 L300 0" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <path d="M0 200 L120 95 M300 200 L180 95" stroke="var(--line)" stroke-width="2"/>
+    </svg>
+    <div class="seal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M6 9h12"/></svg></div>
+  </div>
+  <div class="tap" id="tapHint">Tap the envelope to open</div>
+</section>
+
+<style>
+.card{background:var(--card);border-radius:24px;padding:28px 24px 26px;text-align:center;box-shadow:0 30px 60px -30px #1d3c6a77;border:1px solid var(--line);animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.art{width:100%;height:auto;display:block;margin:-6px auto 6px;max-width:320px}
+.dove{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.card .hi{color:var(--soft);font-weight:600;margin:0}
+.card h1{font-size:clamp(38px,10vw,50px);color:var(--blue);margin:6px 0 12px}
+.card .msg{margin:0 auto 22px;max-width:34ch}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;min-height:60px}
+.yes{background:var(--blue);color:#fff;font-size:18px;padding:0 34px;box-shadow:0 8px 18px -8px var(--blue);transition:transform .2s}
+@media (hover:hover){.yes:hover{filter:brightness(1.06)}}
+.no{background:transparent;color:var(--soft);border:2px solid var(--line);transition:left .25s,top .25s}
+.no.run{position:fixed;z-index:5}
+.sig{margin-top:20px;font-family:"Dancing Script",cursive;font-size:24px;color:var(--gold)}
+.tease{font-size:14px;color:var(--soft);min-height:22px;margin-top:10px}
+</style>
+<section class="card hide" id="s2" aria-live="polite">
+  <svg class="art" viewBox="0 0 320 190" aria-hidden="true">
+    <defs><radialGradient id="cl" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4e6f8"/></radialGradient>
+    <linearGradient id="bl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9d0f2"/><stop offset="1" stop-color="#6fa8dc"/></linearGradient></defs>
+    <g class="dove" transform="translate(222 22)">
+      <path d="M0 22c10-2 18-10 24-20 2 10-2 18-8 22 10 0 20-4 30-12-4 14-16 22-30 22H8c-4 0-8-4-8-12z" fill="#fff" stroke="#c9a24a" stroke-width="1.5"/>
+      <path d="M40 12c6-4 8 0 10 2" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+      <circle cx="44" cy="12" r="1.3" fill="#22344d"/>
+    </g>
+    <g fill="#e6c36f"><path d="M50 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M100 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path d="M190 60l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+    <ellipse cx="160" cy="176" rx="120" ry="8" fill="#1d3c6a" opacity=".08"/>
+    <path d="M44 160c-22 0-26-30-2-34 0-24 34-30 44-12 10-24 50-24 60-2 12-18 48-14 52 10 14-14 44-6 42 16 26-2 32 28 6 30H44z" fill="url(#cl)" stroke="#d4e6f8" stroke-width="2"/>
+    <g transform="translate(160 118)">
+      <ellipse cx="6" cy="14" rx="50" ry="17" fill="url(#bl)"/>
+      <path d="M-40 6c20-10 60-10 92 2" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+      <circle cx="-44" cy="0" r="20" fill="#f6d7bf"/>
+      <path d="M-62-6c4-18 34-22 38-2-8-6-22-8-38 2z" fill="#a9d0f2"/>
+      <path d="M-52 2q4 4 8 0M-40 2q4 4 8 0" stroke="#22344d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="-56" cy="8" r="3.5" fill="#f3a9a0" opacity=".6"/><circle cx="-30" cy="8" r="3.5" fill="#f3a9a0" opacity=".6"/>
+      <path d="M-46 12q2 2 4 0" stroke="#22344d" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <text x="18" y="-16" font-family="Nunito" font-weight="800" font-size="13" fill="#6fa8dc">z</text>
+      <text x="28" y="-28" font-family="Nunito" font-weight="800" font-size="10" fill="#6fa8dc">z</text>
+    </g>
+  </svg>
+  <p class="hi" id="hiLine">Hi there!</p>
+  <h1>Will you be my godparent?</h1>
+  <p class="msg">I'm getting baptized soon, and I'd love for you to guide me, pray for me, and cheer me on as I grow up. It would mean the world to my mommy and daddy, and to me.</p>
+  <div class="btns">
+    <button class="yes" id="yesBtn">Yes, of course!</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+  <div class="tease" id="tease"></div>
+  <div class="sig">Love, your future inaanak</div>
+</section>
+
+<style>
+.done h1{font-size:clamp(40px,11vw,54px);color:var(--gold);margin:4px 0 8px}
+.done .lead{margin:0 auto 20px;max-width:34ch}
+.when{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;background:var(--sky2);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.cal{width:70px;border-radius:12px;overflow:hidden;text-align:center;background:var(--card);box-shadow:0 4px 10px -6px #0004}
+.cal b{display:block;background:var(--blue);color:#fff;font-size:13px;padding:3px 0}
+.cal span{display:block;font-size:30px;font-weight:800;line-height:1.3}
+.when strong{display:block;font-size:18px}
+.when small{color:var(--soft);font-size:14px}
+.count{display:flex;justify-content:center;gap:10px;margin:4px 0 18px}
+.count div{background:var(--sky2);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:78px}
+.count b{display:block;font-size:26px;color:var(--blue);line-height:1.2}
+.count small{color:var(--soft);font-size:13px}
+.reply{border:2px dashed var(--line);border-radius:18px;padding:16px;margin:0 0 6px}
+.rnote{margin:0 0 12px;font-size:15px;color:var(--soft)}
+.rnote strong{color:var(--ink)}
+.rmsg{margin:0 0 12px;background:var(--sky2);border-radius:12px;padding:12px 14px;font-weight:600;user-select:text;-webkit-user-select:text}
+.copy{background:var(--gold);color:#fff;box-shadow:0 8px 18px -10px var(--gold)}
+.copied{min-height:22px;margin-top:8px;font-size:14px;color:var(--blue);font-weight:700}
+.again{background:transparent;color:var(--soft);font-size:14px;font-weight:600;min-height:44px}
+</style>
+<section class="card done hide" id="s3" aria-live="polite">
+  <svg class="art" viewBox="0 0 320 110" aria-hidden="true" style="max-width:220px">
+    <path d="M160 96s-60-34-60-66c0-16 12-26 26-26 14 0 24 10 34 22 10-12 20-22 34-22 14 0 26 10 26 26 0 32-60 66-60 66z" fill="#a9d0f2" stroke="#fff" stroke-width="3"/>
+    <path d="M160 30v40M144 46h32" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#e6c36f"><path d="M70 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M250 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+  </svg>
+  <h1>Yay! Thank you!</h1>
+  <p class="lead" id="thanks">You just made my whole family so happy. I can't wait to have you by my side on my special day.</p>
+  <div class="when">
+    <div class="cal"><b>JAN</b><span>23</span></div>
+    <div><strong>Saturday, January 23, 2027</strong><small>My baptism day. Church and time to follow from Mommy and Daddy.</small></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="reply">
+    <p class="rnote"><strong>One last thing:</strong> take a screenshot of this screen and send it to Mommy and Daddy, or copy this message and send it to them.</p>
+    <p class="rmsg" id="rmsg">YES! I'd be honored to be your godparent!</p>
+    <button class="copy" id="copyBtn">Copy message</button>
+    <div class="copied" id="copied" role="status"></div>
+  </div>
+  <div class="sig">See you there, Ninong / Ninang!</div>
+  <button class="again" id="again">Read my message again</button>
+</section>
+
+</main>
+
+<style>
+.conf{position:fixed;top:-20px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+</style>
+
+<script>
+{
+  // Personalise with a link ending like  #ninang-anna  or  #ninong-mark
+  const raw = decodeURIComponent((location.hash||'').slice(1)).replace(/[-_]+/g,' ').trim();
+  const name = raw ? raw.replace(/\b\w/g,c=>c.toUpperCase()) : '';
+  const $ = id => document.getElementById(id);
+  if(name){
+    $('toLine').textContent = 'A little message for ' + name;
+    $('hiLine').textContent = 'Hi ' + name + '!';
+    const lower = raw.toLowerCase();
+    const title = lower.startsWith('ninong') ? 'Ninong' : lower.startsWith('ninang') ? 'Ninang' : 'Ninong / Ninang';
+    document.querySelector('#s3 .sig').textContent = 'See you there, ' + name + '!';
+    const role = title === 'Ninong / Ninang' ? 'godparent' : title;
+    $('rmsg').textContent = "YES! I'd be honored to be your " + role + "! – " + name;
+  }
+
+  $('copyBtn').addEventListener('click', async () => {
+    const txt = $('rmsg').textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      $('copied').textContent = 'Copied! Now paste it in Messenger or Viber.';
+    } catch(e) {
+      const r = document.createRange(); r.selectNodeContents($('rmsg'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $('copied').textContent = 'Message selected. Press and hold (or Ctrl+C) to copy it.';
+    }
+  });
+
+  // background twinkles
+  $('tw').innerHTML = Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.4+Math.random()*.8).toFixed(2)})"></i>`).join('');
+
+  const show = id => { for(const s of ['s1','s2','s3']) $(s).classList.toggle('hide', s!==id); window.scrollTo(0,0); };
+  const open = () => show('s2');
+  $('envBtn').addEventListener('click', open);
+  $('envBtn').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+
+  // the shy "No" button
+  const lines = ['Are you sure? 🥺','Pretty please?','I promise to be cute!','That button is shy…','Try the blue one!'];
+  let tries = 0;
+  const no = $('noBtn');
+  const dodge = e => {
+    e.preventDefault();
+    tries++;
+    $('tease').textContent = lines[(tries-1)%lines.length];
+    no.classList.add('run');
+    const vv = window.visualViewport;
+    const vw = vv ? vv.width : document.documentElement.clientWidth;
+    const vh = vv ? vv.height : innerHeight;
+    const w = no.offsetWidth, h = no.offsetHeight, pad = 24;
+    no.style.left = (pad + Math.random()*Math.max(0, vw - w - pad*2)) + 'px';
+    no.style.top = (pad + Math.random()*Math.max(0, vh - h - pad*2)) + 'px';
+    const y = $('yesBtn'); y.style.transform = `scale(${Math.min(1+tries*.08,1.5)})`;
+    if(tries >= 6) no.classList.add('hide');
+  };
+  // computer: it slips away when the mouse comes near; phone: it jumps when tapped
+  let last = 0;
+  const once = e => { const t = Date.now(); if(t - last < 350){ e.preventDefault(); return; } last = t; dodge(e); };
+  no.addEventListener('mouseenter', e => { if(matchMedia('(hover:hover)').matches) once(e); });
+  no.addEventListener('pointerdown', once);
+  no.addEventListener('click', once);
+  addEventListener('resize', () => { if(no.classList.contains('run')){ no.classList.remove('run'); no.style.left = no.style.top = ''; } });
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches) $('tapHint').textContent = 'Click the envelope to open';
+
+  const confetti = () => {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#5b9bd5','#a9d0f2','#e6c36f','#ffffff','#f3c1ba'];
+    for(let i=0;i<90;i++){
+      const d = document.createElement('div');
+      const s = 6 + Math.random()*8, star = Math.random()<.35;
+      d.className = 'conf';
+      d.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${star?s:s*.5}px;background:${cols[i%cols.length]};border-radius:${star?'50%':'2px'};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(), 6000);
+    }
+  };
+
+  const countdown = () => {
+    const now = new Date();
+    const day = new Date(2027,0,23);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((day - today)/864e5);
+    const el = $('count');
+    if(days > 0){
+      el.innerHTML = `<div><b>${days}</b><small>${days===1?'day':'days'} to go</small></div><div><b>${Math.floor(days/7)}</b><small>weeks</small></div>`;
+    } else if(days === 0){ el.innerHTML = '<div><b>Today!</b><small>it\'s my big day</small></div>'; }
+    else { el.innerHTML = '<div><b>Thank you</b><small>for being my godparent</small></div>'; }
+  };
+
+  $('yesBtn').addEventListener('click', () => {
+    no.classList.remove('run'); no.style.left = no.style.top = '';
+    show('s3'); countdown(); confetti();
+  });
+  $('again').addEventListener('click', () => {
+    tries = 0; $('tease').textContent = ''; $('yesBtn').style.transform = '';
+    no.classList.remove('hide','run'); show('s2');
+  });
+}
+</script>
+</body>
+</html>
